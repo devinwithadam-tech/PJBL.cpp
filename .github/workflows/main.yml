@@ -1,0 +1,28 @@
+
+name: Membuat File EXE
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Mengambil Kode
+        uses: actions/checkout@v4
+
+      - name: Menyiapkan Kompilator C++
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Mengubah C++ Menjadi EXE
+        run: cl /EHsc main.cpp /Fe:MenuMakanan.exe
+        shell: cmd
+
+      - name: Menyimpan File EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: Aplikasi-Menu-Makanan
+          path: MenuMakanan.exe
